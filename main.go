@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"search-problems/bfs"
 	"search-problems/dfs"
+	"search-problems/iddfs"
 	"search-problems/model"
 	"time"
 )
@@ -17,8 +18,14 @@ func main() {
 	fmt.Println("Time taken: ", time.Since(startTime))
 
 	fmt.Println("DFS: ")
-	startTimeDFS := time.Now()
+	startTime = time.Now()
 	dfs.Solve(start)
-	fmt.Println("Time taken: ", time.Since(startTimeDFS))
+	fmt.Println("Time taken: ", time.Since(startTime))
+
+	fmt.Println("IDDFS:")
+	startTime = time.Now()
+	iddfs.Solve(start, 10)
+	fmt.Println("Time taken:", time.Since(startTime))
+	fmt.Println("Number of nodes is large because, the same node is visited multiple times")
 
 }
